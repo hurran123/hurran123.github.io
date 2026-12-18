@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>SMQ</title>
+  <rect width="64" height="64" rx="13" fill="#faf9f4"/>
+  <g fill="none" stroke-width="5.5" stroke-linejoin="round">
+    <path stroke="#131a25" d="M26 12C24 9 21 8 18 8C13 8 10 10 10 13C10 20 26 16 26 23C26 26 23 28 18 28C14 28 11 27 9 24"/>
+    <path stroke="#131a25" d="M35 30V8H36L45 21L54 8H55V30"/>
+    <circle stroke="#c5491c" cx="32" cy="46" r="10"/>
+    <path stroke="#c5491c" d="M34 48L45 59"/>
+  </g>
+  <path fill="#c5491c" d="M17 43C9 47 5 51 7 54C8 56 13 56 20 54C9 55 8 51 17 43Z
+                         M47 49C55 45 59 41 57 38C56 36 51 36 44 38C55 37 56 41 47 49Z"/>
+</svg>

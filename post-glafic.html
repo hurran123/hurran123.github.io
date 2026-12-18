@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>在 Linux 上安装 glafic 的 Python 接口 · Mingqi Sun</title><meta name="description" content="从 FFTW、CFITSIO 和 GSL 的依赖检查，到动态库路径和 Python 导入测试。">
+<link rel="icon" href="assets/mark.svg"><link rel="alternate" type="application/rss+xml" href="feed.xml">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('mode')||'light'}catch{}</script>
+<link rel="stylesheet" href="assets/site.css">
+
+<script src="search.js" defer></script><script src="assets/site.js" defer></script>
+</head><body id="top">
+<header class="sidebar">
+<a class="identity" href="index.html"><img class="avatar" src="assets/avatar.png" alt=""><span>Mingqi Sun</span><small lang="en">To be or not to be, that is the question.</small></a>
+<nav id="nav" aria-label="主导航"><a  href="index.html"><svg aria-hidden="true" class="icon home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v11h-7v-7h-4v7H3z"/></svg>首页</a><a  href="publications.html"><svg aria-hidden="true" class="icon book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>论文索引</a><a aria-current="page" href="articles.html"><svg aria-hidden="true" class="icon pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 16-1 5 5-1L21 7l-4-4zM14 6l4 4M12 21h9"/></svg>技术笔记</a><a  href="archive.html"><svg aria-hidden="true" class="icon archive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8v13h16V8M2 4h20v4H2zM10 12h4"/></svg>归档</a><a  href="about.html"><svg aria-hidden="true" class="icon user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.5" r="4.5"/><path d="M3.5 21a8.5 7 0 0 1 17 0"/></svg>关于我</a></nav>
+<div class="contacts"><a href="mailto:smqlvlx@gmail.com" aria-label="电子邮件" title="smqlvlx@gmail.com"><svg aria-hidden="true" class="icon mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg></a><a href="https://github.com/hurran123" aria-label="GitHub" title="GitHub"><svg aria-hidden="true" class="icon github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.57.1.78-.24.78-.54v-2.1c-3.2.69-3.88-1.34-3.88-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.03-.71.08-.7.08-.7 1.14.08 1.74 1.18 1.74 1.18 1.02 1.74 2.67 1.24 3.32.95.1-.75.4-1.24.73-1.53-2.54-.29-5.2-1.26-5.2-5.63 0-1.25.44-2.27 1.17-3.07-.12-.3-.51-1.46.11-3.04 0 0 .96-.31 3.14 1.17a11 11 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.62 1.58.23 2.74.11 3.04a4.4 4.4 0 0 1 1.17 3.07c0 4.38-2.67 5.34-5.22 5.63.41.36.77 1.06.77 2.15v3.06c0 .3.21.65.79.54A11.4 11.4 0 0 0 12 .8Z"/></svg></a><a href="feed.xml" aria-label="RSS" title="RSS"><svg aria-hidden="true" class="icon rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="19" r="1.4" fill="currentColor"/><path d="M4 4c9 0 16 7 16 16M4 10c5.5 0 10 4.5 10 10"/></svg></a></div>
+<div class="powered" lang="en">Powered by Mingqi Sun and GPT-6.3 Astra</div>
+</header>
+<div class="wrap bar"><a href="index.html" class="brand"><img src="assets/signature.svg" alt="Mingqi Sun · 首页"></a>
+<div class="tools"><button id="search" aria-label="搜索论文与笔记" title="搜索论文与笔记"><svg aria-hidden="true" class="icon search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="7.6"/><path d="m16.5 16.5 5 5"/></svg><span>搜索</span><kbd>⌘ K</kbd></button><button id="mode" aria-label="切换明暗模式"><svg aria-hidden="true" class="icon moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14a9 9 0 0 1-10.7-11A9.2 9.2 0 1 0 20.8 14Z"/></svg><svg aria-hidden="true" class="icon sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></svg></button><button id="menu" aria-expanded="false" aria-controls="nav" aria-label="导航菜单"><svg aria-hidden="true" class="icon menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button></div>
+</div>
+<main><div class="wrap reading"><article><div class="meta"><span class="subject">科学计算</span><time datetime="2024-12-20"><svg aria-hidden="true" class="icon calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg>2024 年 12 月 20 日</time><span><svg aria-hidden="true" class="icon clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 6v6l4 2"/></svg>4 分钟阅读</span></div><h1>在 Linux 上安装 glafic 的 Python 接口</h1>
+  
+  <p class="lead">从 FFTW、CFITSIO 和 GSL 的依赖检查，到动态库路径和 Python 导入测试。</p><div class="prose"><p><a href="https://github.com/oguri/glafic2">glafic</a> 用于研究强引力透镜。它的计算核心由 C 编写。即使 Python 环境已经准备好，编译时也还需要头文件和链接库。</p>
+<p>这篇笔记由<a href="https://blog.sunmingqi.com/2024/12/20/hello-world/">原站安装记录</a>整理而来，适用于 Ubuntu 和带有 Python 接口的源码版本。具体编译选项请核对所下载版本的说明。</p>
+<h2 id="sec-1">准备编译环境</h2>
+<p>在 Ubuntu 上安装依赖，下载源代码并进入项目目录。</p>
+<pre><code class="language-bash">sudo apt-get update
+sudo apt-get install build-essential libfftw3-dev libcfitsio-dev libgsl-dev python3-dev python3-venv
+git clone https://github.com/oguri/glafic2.git
+cd glafic2
+</code></pre>
+<h2 id="sec-2">找到动态库</h2>
+<p>如果出现链接错误，先用包管理器确认库文件在哪里。</p>
+<pre><code class="language-bash">dpkg -L libfftw3-dev libcfitsio-dev libgsl-dev | grep -E &#39;/lib(fftw3|cfitsio|gsl)\.so$&#39;
+</code></pre>
+<p>在 x86-64 的 Ubuntu 上，常见路径为 <code>/usr/lib/x86_64-linux-gnu</code>。对照 Makefile 中 Linux 分支的 <code>LIBPATH</code> 和 <code>INCPATH</code>。系统默认路径能找到库时可以跳过修改。</p>
+<p>若动态库装在自定义位置，先在当前终端临时设置搜索路径。下面以用户目录里的 lib 文件夹为例。</p>
+<pre><code class="language-bash">export LD_LIBRARY_PATH=&quot;$HOME/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}&quot;
+</code></pre>
+<h2 id="sec-3">编译与导入</h2>
+<p>执行 <code>make</code> 可以构建命令行程序。要在 Python 中调用，在含有 <code>setup.py</code> 的源码目录中运行以下命令。</p>
+<pre><code class="language-bash">python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install .
+python -c &quot;import glafic; print(glafic.__file__)&quot;
+</code></pre>
+<p>最后一条命令显示实际载入的文件位置。如果在 Jupyter 中仍无法导入，先在笔记本中运行 <code>import sys; print(sys.executable)</code>，检查内核是否使用了同一环境。</p>
+<p>参考 <a href="https://github.com/oguri/glafic2#installation">glafic 官方编译说明</a>.</p>
+</div>
+  <div class="end"><a href="articles.html?topic=%E7%A7%91%E5%AD%A6%E8%AE%A1%E7%AE%97">更多「科学计算」文章</a><a class="more" href="articles.html">技术笔记 <svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></div></article>
+  <aside><div class="heading"><h2>本文目录</h2></div><a class="toc" href="#sec-1">准备编译环境</a><a class="toc" href="#sec-2">找到动态库</a><a class="toc" href="#sec-3">编译与导入</a></aside></div></main>
+<footer><div class="wrap"><span>© 2026 Mingqi Sun<small class="bgcredit">侧栏背景 · <a href="https://esawebb.org/images/weic2209a/">NASA, ESA, CSA, and STScI</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 背景局部调暗</small></span><a href="https://github.com/hurran123"><svg aria-hidden="true" class="icon github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.57.1.78-.24.78-.54v-2.1c-3.2.69-3.88-1.34-3.88-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.03-.71.08-.7.08-.7 1.14.08 1.74 1.18 1.74 1.18 1.02 1.74 2.67 1.24 3.32.95.1-.75.4-1.24.73-1.53-2.54-.29-5.2-1.26-5.2-5.63 0-1.25.44-2.27 1.17-3.07-.12-.3-.51-1.46.11-3.04 0 0 .96-.31 3.14 1.17a11 11 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.62 1.58.23 2.74.11 3.04a4.4 4.4 0 0 1 1.17 3.07c0 4.38-2.67 5.34-5.22 5.63.41.36.77 1.06.77 2.15v3.06c0 .3.21.65.79.54A11.4 11.4 0 0 0 12 .8Z"/></svg> GitHub</a><a href="feed.xml"><svg aria-hidden="true" class="icon rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="19" r="1.4" fill="currentColor"/><path d="M4 4c9 0 16 7 16 16M4 10c5.5 0 10 4.5 10 10"/></svg> RSS</a><a href="#top">回到顶部 <svg aria-hidden="true" class="icon up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V4m-6 6 6-6 6 6"/></svg></a></div></footer>
+<dialog id="details" aria-label="详情"><button class="dismiss" aria-label="关闭详情"><svg aria-hidden="true" class="icon close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button><section></section></dialog>
+<dialog id="finder" aria-label="搜索论文与笔记"><form method="dialog"><svg aria-hidden="true" class="icon search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="7.6"/><path d="m16.5 16.5 5 5"/></svg><input type="search" aria-label="搜索关键词" placeholder="搜索论文、作者或技术笔记…" autofocus><button aria-label="关闭搜索"><svg aria-hidden="true" class="icon close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></form><div id="results" aria-live="polite"></div></dialog>
+</body></html>

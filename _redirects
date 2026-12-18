@@ -1,0 +1,4 @@
+# academia legacy entry points
+/blog/ /articles.html 302!
+/archives/ /archive.html 302!
+/atom.xml /feed.xml 302!
