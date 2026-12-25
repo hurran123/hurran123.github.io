@@ -117,9 +117,10 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
 footer .wrap{gap:28px;padding:30px 0}
 footer span{margin-right:auto}
 footer a{gap:6px}
-.inner,.reading{min-height:calc(100vh - 165px);padding-top:72px;padding-bottom:95px}
-.inner{max-width:880px}
-.inner h1,.reading h1{font-size:clamp(32px,3vw,46px);margin:16px 0 32px}
+/* Keep page spacing off KaTeX overlay spans with the same class. */
+:where(main) > .inner,.reading{min-height:calc(100vh - 165px);padding-top:72px;padding-bottom:95px}
+:where(main) > .inner{max-width:880px}
+:where(main) > .inner h1,.reading h1{font-size:clamp(32px,3vw,46px);margin:16px 0 32px}
 .filters{display:flex;gap:10px;border-bottom:1px solid var(--line);padding-bottom:24px;flex-wrap:wrap}
 .filters a{padding:6px 15px;border-radius:5px;font-size:15px;background:var(--pale)}
 .filters [aria-current]{background:var(--ink);color:var(--paper)}
@@ -157,7 +158,7 @@ dialog input{flex:1;min-width:0;border:none;background:none;color:inherit;outlin
 #results a:hover,#results a:focus{background:var(--pale)}
 #results small{display:block;color:var(--muted)}
 
-.inner,.reading{padding-top:35px}
+:where(main) > .inner,.reading{padding-top:35px}
 .reading{grid-template-columns:minmax(0,1fr) 185px;gap:5%}
 .prose .katex-display{font-size:.92em;padding:10px 0;overflow:auto}
 #details{margin:auto;max-height:88dvh;width:min(90vw,740px)}
@@ -211,7 +212,7 @@ dialog input{flex:1;min-width:0;border:none;background:none;color:inherit;outlin
  .highlights .heading{padding:0 0 5px}
  .paper h3{font-size:18px}.note h3{font-size:17px}.art{aspect-ratio:1.4}
  .sources{gap:17px}.sources>*{padding-block:4px}.authors{font-size:13px}
- .inner,.reading{padding:32px 0 60px}h2{font-size:22px}.heading{padding-bottom:13px}
+ :where(main) > .inner,.reading{padding:32px 0 60px}h2{font-size:22px}.heading{padding-bottom:13px}
  .journal{font-size:12px}.note{column-gap:16px}
  #details section{padding:18px}.citation pre{font-size:12px;padding:12px}
  .entry{display:block;position:relative;padding:21px 0;min-height:125px}
@@ -220,7 +221,7 @@ dialog input{flex:1;min-width:0;border:none;background:none;color:inherit;outlin
  .meta{gap:11px}.entry .meta>span:last-child,.entry .meta .icon{display:none}.subject{padding:2px 7px}.entry .meta{margin-right:31%}
  .entry p{font-size:14px}.filters{gap:6px}.filters a{padding:5px 9px;font-size:13px}
  .record{gap:15px}.record strong{font-size:18px}.record span{display:none}
- .prose,.lead{font-size:16px}.inner h1,.reading h1{font-size:30px}.prose pre,.prose code{font-size:13px}
+ .prose,.lead{font-size:16px}:where(main) > .inner h1,.reading h1{font-size:30px}.prose pre,.prose code{font-size:13px}
  footer .wrap{gap:16px;font-size:12px;flex-wrap:wrap}footer span{width:100%}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
