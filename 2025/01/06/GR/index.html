@@ -81,6 +81,10 @@
 </noscript>
 
 <link rel="alternate" href="/atom.xml" title="E = mc^2" type="application/atom+xml">
+<style>
+html:not(.read-zh) .translated-zh,html.read-zh .original-en{display:none}
+#legacy-language{background:none;color:inherit;border:1px solid currentColor;border-radius:5px;padding:4px 12px;cursor:pointer;font:inherit;font-size:14px;margin:8px 0}
+</style>
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -205,9 +209,20 @@
       <meta itemprop="name" content="E = mc^2">
     </span>
       <header class="post-header">
-        <h1 class="post-title" itemprop="name headline">
-          Some note on GR
-        </h1>
+        <button type="button" id="legacy-language"><span class="original-en" lang="zh-CN">中文</span><span class="translated-zh" lang="en">English</span></button>
+        <script>
+          const languageButton=document.getElementById('legacy-language')
+          const showChinese=on=>document.documentElement.classList.toggle('read-zh',on)
+          showChinese(new URLSearchParams(location.search).get('lang')==='zh')
+          languageButton.onclick=()=>{
+            const address=new URL(location.href)
+            const zh=showChinese(!document.documentElement.classList.contains('read-zh'))
+            if(zh)address.searchParams.set('lang','zh')
+            else address.searchParams.delete('lang')
+            history.replaceState(null,'',address)
+          }
+        </script>
+        <h1 class="post-title" itemprop="name headline"><span class="original-en" lang="en">Some note on GR</span><span class="translated-zh" lang="zh-CN">广义相对论笔记</span></h1>
 
         <div class="post-meta">
             <span class="post-meta-item">
@@ -261,24 +276,24 @@
     <div class="post-body" itemprop="articleBody">
 
       
-        <p><strong><em>1. In Cartesian coordinates, the Lagrangian density for a scalar field  is given by:</em></strong></p>
+        <p><strong><em><span class="original-en" lang="en">1. In Cartesian coordinates, the Lagrangian density for a scalar field  is given by:</span><span class="translated-zh" lang="zh-CN">1. 在笛卡尔坐标系中，标量场的拉格朗日密度为</span></em></strong></p>
 <script type="math/tex; mode=display">
-\mathcal{L}(\phi, \partial_{\mu} \phi)=-\frac{1}{2} \delta^{\mu \nu} \partial_{\mu} \phi \partial_{\nu} \phi-4 \pi G \chi{(1+\phi)}</script><p><strong><em>$\quad$where $\phi$ is a function of coordinates, and $\chi$ is the Newtonian constant.<br>    $\quad$(a) Using the principle of stationary action , $\delta S=0$,derive the equation of motion for the scalar field from the action .<br>$\quad$(b) Based on the tilted gravity theory, if the scalar field represents the Newtonian potential, explain the physical meaning of $\chi$.</em></strong></p>
-<p><strong><em>Answer:</em></strong><br>（a）$S(\phi)=\int_{\Omega} \mathcal{L}(\phi, \partial_{\mu} \phi) d V$<br>Use the principle : $\delta S = 0$,thus,</p>
+\mathcal{L}(\phi, \partial_{\mu} \phi)=-\frac{1}{2} \delta^{\mu \nu} \partial_{\mu} \phi \partial_{\nu} \phi-4 \pi G \chi{(1+\phi)}</script><p><strong><em><span class="original-en" lang="en">$\quad$where $\phi$ is a function of coordinates, and $\chi$ is the Newtonian constant.</span><span class="translated-zh" lang="zh-CN">$\quad$其中 $\phi$ 是坐标的函数，$\chi$ 是牛顿常数。</span><br><span class="original-en" lang="en">    $\quad$(a) Using the principle of stationary action , $\delta S=0$,derive the equation of motion for the scalar field from the action .</span><span class="translated-zh" lang="zh-CN">$\quad$（a）利用驻作用量原理 $\delta S=0$，从作用量推导标量场的运动方程。</span><br><span class="original-en" lang="en">$\quad$(b) Based on the tilted gravity theory, if the scalar field represents the Newtonian potential, explain the physical meaning of $\chi$.</span><span class="translated-zh" lang="zh-CN">$\quad$（b）根据题中的引力理论，若标量场表示牛顿引力势，解释 $\chi$ 的物理意义。</span></em></strong></p>
+<p><strong><em><span class="original-en" lang="en">Answer:</span><span class="translated-zh" lang="zh-CN">解答</span></em></strong><br>（a）$S(\phi)=\int_{\Omega} \mathcal{L}(\phi, \partial_{\mu} \phi) d V$<br><span class="original-en" lang="en">Use the principle : $\delta S = 0$,thus,</span><span class="translated-zh" lang="zh-CN">利用驻值条件 $\delta S = 0$，可得</span></p>
 <script type="math/tex; mode=display">
-\delta S =\int \delta \mathcal{L} \, dV = 0</script><p>Our goal is to make the form as :$\int[\quad]\delta \phi dV$,so it can easily think about this little  math trick:<br>(notice that $\delta(\partial_{\mu}\phi) = \partial_{\mu}(\delta \phi)$)</p>
+\delta S =\int \delta \mathcal{L} \, dV = 0</script><p><span class="original-en" lang="en">Our goal is to make the form as :$\int[\quad]\delta \phi dV$,so it can easily think about this little  math trick:</span><span class="translated-zh" lang="zh-CN">我们的目标是将变分写成 $\int[\quad]\delta \phi dV$ 的形式。为此可以使用下面的数学技巧。</span><br><span class="original-en" lang="en">(notice that $\delta(\partial_{\mu}\phi) = \partial_{\mu}(\delta \phi)$)</span><span class="translated-zh" lang="zh-CN">（注意 $\delta(\partial_{\mu}\phi) = \partial_{\mu}(\delta \phi)$）</span></p>
 <script type="math/tex; mode=display">
 \begin{aligned}
 \delta \mathcal{L} &= \frac{\partial \mathcal{L}}{\partial \phi}\delta \mathcal{\phi}+\frac{\partial \mathcal{L}}{\partial (\partial_{\mu} \phi)}\delta \mathcal{(\partial_{\mu}\phi)}\\\ 
 &=\frac{\partial \mathcal{L}}{\partial \phi}\delta \mathcal{\phi}+\frac{\partial \mathcal{L}}{\partial (\partial_{\mu} \phi)}\partial_{\mu}\mathcal{(\delta\phi)}\\\
 &=\frac{\partial \mathcal{L}}{\partial \phi}\delta \mathcal{\phi}+\partial_{\mu}\left(\frac{\partial \mathcal{L}}{\partial (\partial_{\mu} \phi)}\delta\phi\right)-\partial_{\mu}\left(\frac{\partial \mathcal{L}}{\partial (\partial_{\mu} \phi)}\right)\delta\phi
-\end{aligned}</script><p>We always require the boundary values to be zero,so :</p>
+\end{aligned}</script><p><span class="original-en" lang="en">We always require the boundary values to be zero,so :</span><span class="translated-zh" lang="zh-CN">令边界上的变分为零，得</span></p>
 <script type="math/tex; mode=display">
-\int_{\Omega}\partial_{\mu}\left(\frac{\partial \mathcal{L}}{\partial (\partial_{\mu} \phi)}\delta\phi\right)dV \equiv 0</script><p>Here , the form of the principle of least action becomes:</p>
+\int_{\Omega}\partial_{\mu}\left(\frac{\partial \mathcal{L}}{\partial (\partial_{\mu} \phi)}\delta\phi\right)dV \equiv 0</script><p><span class="original-en" lang="en">Here , the form of the principle of least action becomes:</span><span class="translated-zh" lang="zh-CN">此时最小作用量原理可写为</span></p>
 <script type="math/tex; mode=display">
-\delta S = \int_{\Omega} \left(\frac{\partial \mathcal{L}}{\partial \phi}-\partial_{\mu}\left(\frac{\partial \mathcal{L}}{\partial (\partial_{\mu} \phi)}\right)\right)\delta\phi dV</script><p>So we can derive the Euler-Lagrange equation as:</p>
+\delta S = \int_{\Omega} \left(\frac{\partial \mathcal{L}}{\partial \phi}-\partial_{\mu}\left(\frac{\partial \mathcal{L}}{\partial (\partial_{\mu} \phi)}\right)\right)\delta\phi dV</script><p><span class="original-en" lang="en">So we can derive the Euler-Lagrange equation as:</span><span class="translated-zh" lang="zh-CN">由此得到欧拉–拉格朗日方程</span></p>
 <script type="math/tex; mode=display">
-\frac{\partial \mathcal{L}}{\partial \phi}-\partial_{\mu}\left(\frac{\partial \mathcal{L}}{\partial (\partial_{\mu} \phi)}\right)=0</script><p>Substituting the specific form of the Lagrangian density:</p>
+\frac{\partial \mathcal{L}}{\partial \phi}-\partial_{\mu}\left(\frac{\partial \mathcal{L}}{\partial (\partial_{\mu} \phi)}\right)=0</script><p><span class="original-en" lang="en">Substituting the specific form of the Lagrangian density:</span><span class="translated-zh" lang="zh-CN">代入给定的拉格朗日密度，得到</span></p>
 <script type="math/tex; mode=display">
 \begin{aligned}
 & \begin{array}{l}
@@ -287,16 +302,16 @@
 \frac{\partial \mathcal{L}}{\partial(\partial_\mu \phi)}=-\partial^\mu \phi 
 \end{array}\right.
 \end{array} \\
-\end{aligned}</script><p>Thus:</p>
+\end{aligned}</script><p><span class="original-en" lang="en">Thus:</span><span class="translated-zh" lang="zh-CN">因此，</span></p>
 <script type="math/tex; mode=display">
 -4\pi G \chi - \partial^\mu (-\partial_\mu \phi)= 0 \\\
-\rightarrow \nabla^2 \phi = 4\pi G \rho</script><p>(b) According to Newton’s law of gravity, $\nabla^2 \phi = 4\pi G \rho$, which implies $\chi = \rho$.  </p>
-<p>$\rho$ is the source of the gravitational potential. In this case, the influence of $\chi$ on any scalar field $\phi$ can be summarized as follows:  </p>
+\rightarrow \nabla^2 \phi = 4\pi G \rho</script><p><span class="original-en" lang="en">(b) According to Newton’s law of gravity, $\nabla^2 \phi = 4\pi G \rho$, which implies $\chi = \rho$.  </span><span class="translated-zh" lang="zh-CN">（b）根据牛顿引力定律，$\nabla^2 \phi = 4\pi G \rho$，所以 $\chi = \rho$。</span></p>
+<p><span class="original-en" lang="en">$\rho$ is the source of the gravitational potential. In this case, the influence of $\chi$ on any scalar field $\phi$ can be summarized as follows:  </span><span class="translated-zh" lang="zh-CN">$\rho$ 是引力势的源。在这里，$\chi$ 对标量场 $\phi$ 的影响可以概括为以下两点。</span></p>
 <ol>
-<li>$\chi$ serves as the source of the gravitational potential.  </li>
-<li>The distribution of $\chi$ directly impacts the distribution of $\phi$, with $\phi$ being interpretable as an excitation of $\chi$.  </li>
+<li><span class="original-en" lang="en">$\chi$ serves as the source of the gravitational potential.  </span><span class="translated-zh" lang="zh-CN">$\chi$ 是引力势的源。</span></li>
+<li><span class="original-en" lang="en">The distribution of $\chi$ directly impacts the distribution of $\phi$, with $\phi$ being interpretable as an excitation of $\chi$.  </span><span class="translated-zh" lang="zh-CN">$\chi$ 的分布直接影响 $\phi$ 的分布，可以把 $\phi$ 理解为 $\chi$ 的激发。</span></li>
 </ol>
-<p><strong><em>To be continued</em></strong></p>
+<p><strong><em><span class="original-en" lang="en">To be continued</span><span class="translated-zh" lang="zh-CN">未完待续</span></em></strong></p>
 
     </div>
 

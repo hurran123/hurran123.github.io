@@ -2,7 +2,8 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>在 Linux 上安装 glafic 的 Python 接口 · Mingqi Sun</title><meta name="description" content="从 FFTW、CFITSIO 和 GSL 的依赖检查，到动态库路径和 Python 导入测试。">
-<link rel="icon" href="assets/mark.svg"><link rel="alternate" type="application/rss+xml" href="feed.xml">
+<link rel="alternate" hreflang="zh-CN" href="https://blog.sunmingqi.com/post-glafic">
+<link rel="alternate" hreflang="en" href="https://blog.sunmingqi.com/en/post-glafic"><link rel="icon" href="assets/mark.svg"><link rel="alternate" type="application/rss+xml" href="feed.xml">
 <script>try{document.documentElement.dataset.mode=localStorage.getItem('mode')||'light'}catch{}</script>
 <link rel="stylesheet" href="assets/site.css">
 
@@ -15,12 +16,12 @@
 <div class="powered" lang="en">Powered by Mingqi Sun and GPT-6.3 Astra</div>
 </header>
 <div class="wrap bar"><a href="index.html" class="brand"><img src="assets/signature.svg" alt="Mingqi Sun · 首页"></a>
-<div class="tools"><button id="search" aria-label="搜索论文与笔记" title="搜索论文与笔记"><svg aria-hidden="true" class="icon search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="7.6"/><path d="m16.5 16.5 5 5"/></svg><span>搜索</span><kbd>⌘ K</kbd></button><button id="mode" aria-label="切换明暗模式"><svg aria-hidden="true" class="icon moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14a9 9 0 0 1-10.7-11A9.2 9.2 0 1 0 20.8 14Z"/></svg><svg aria-hidden="true" class="icon sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></svg></button><button id="menu" aria-expanded="false" aria-controls="nav" aria-label="导航菜单"><svg aria-hidden="true" class="icon menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button></div>
+<div class="tools"><a id="language" hreflang="en" lang="en" href="en/post-glafic.html" aria-label="Switch to English" title="Switch to English"><svg aria-hidden="true" class="icon globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.1" ry="9.5"/><path d="M2.5 12h19"/></svg>EN</a><button id="search" aria-label="搜索论文与笔记" title="搜索论文与笔记"><svg aria-hidden="true" class="icon search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="7.6"/><path d="m16.5 16.5 5 5"/></svg><span>搜索</span><kbd>⌘ K</kbd></button><button id="mode" aria-label="切换明暗模式"><svg aria-hidden="true" class="icon moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14a9 9 0 0 1-10.7-11A9.2 9.2 0 1 0 20.8 14Z"/></svg><svg aria-hidden="true" class="icon sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></svg></button><button id="menu" aria-expanded="false" aria-controls="nav" aria-label="导航菜单"><svg aria-hidden="true" class="icon menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button></div>
 </div>
 <main><div class="wrap reading"><article><div class="meta"><span class="subject">科学计算</span><time datetime="2024-12-20"><svg aria-hidden="true" class="icon calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg>2024 年 12 月 20 日</time><span><svg aria-hidden="true" class="icon clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 6v6l4 2"/></svg>4 分钟阅读</span></div><h1>在 Linux 上安装 glafic 的 Python 接口</h1>
-  
+
   <p class="lead">从 FFTW、CFITSIO 和 GSL 的依赖检查，到动态库路径和 Python 导入测试。</p><div class="prose"><p><a href="https://github.com/oguri/glafic2">glafic</a> 用于研究强引力透镜。它的计算核心由 C 编写。即使 Python 环境已经准备好，编译时也还需要头文件和链接库。</p>
-<p>这篇笔记由<a href="https://blog.sunmingqi.com/2024/12/20/hello-world/">原站安装记录</a>整理而来，适用于 Ubuntu 和带有 Python 接口的源码版本。具体编译选项请核对所下载版本的说明。</p>
+<p>这篇笔记由<a href="https://blog.sunmingqi.com/2024/12/20/hello-world/?lang=zh">原站安装记录</a>整理而来，适用于 Ubuntu 和带有 Python 接口的源码版本。具体编译选项请核对所下载版本的说明。</p>
 <h2 id="sec-1">准备编译环境</h2>
 <p>在 Ubuntu 上安装依赖，下载源代码并进入项目目录。</p>
 <pre><code class="language-bash">sudo apt-get update

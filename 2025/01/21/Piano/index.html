@@ -80,6 +80,10 @@
 </noscript>
 
 <link rel="alternate" href="/atom.xml" title="E = mc^2" type="application/atom+xml">
+<style>
+html:not(.read-zh) .translated-zh,html.read-zh .original-en{display:none}
+#legacy-language{background:none;color:inherit;border:1px solid currentColor;border-radius:5px;padding:4px 12px;cursor:pointer;font:inherit;font-size:14px;margin:8px 0}
+</style>
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -204,9 +208,20 @@
       <meta itemprop="name" content="E = mc^2">
     </span>
       <header class="post-header">
-        <h1 class="post-title" itemprop="name headline">
-          Piano
-        </h1>
+        <button type="button" id="legacy-language"><span class="original-en" lang="zh-CN">中文</span><span class="translated-zh" lang="en">English</span></button>
+        <script>
+          const languageButton=document.getElementById('legacy-language')
+          const showChinese=on=>document.documentElement.classList.toggle('read-zh',on)
+          showChinese(new URLSearchParams(location.search).get('lang')==='zh')
+          languageButton.onclick=()=>{
+            const address=new URL(location.href)
+            const zh=showChinese(!document.documentElement.classList.contains('read-zh'))
+            if(zh)address.searchParams.set('lang','zh')
+            else address.searchParams.delete('lang')
+            history.replaceState(null,'',address)
+          }
+        </script>
+        <h1 class="post-title" itemprop="name headline"><span class="original-en" lang="en">Piano</span><span class="translated-zh" lang="zh-CN">钢琴练习</span></h1>
 
         <div class="post-meta">
             <span class="post-meta-item">
@@ -260,7 +275,7 @@
     <div class="post-body" itemprop="articleBody">
 
       
-        <p>Here’s my work on State Anthem of the Soviet Union:<br>still need practice.</p>
+        <p><span class="original-en" lang="en">Here’s my work on State Anthem of the Soviet Union:</span><span class="translated-zh" lang="zh-CN">这是我弹奏的《苏联国歌》。</span><br><span class="original-en" lang="en">still need practice.</span><span class="translated-zh" lang="zh-CN">还需要多练习。</span></p>
 <div style="position: relative; width: 100%; height: 0; padding-bottom: 75%;"><iframe 
 src="//player.bilibili.com/player.html?isOutside=true&aid=113865387938286&bvid=BV1QBwheNEJT&cid=27993114712&p=1" scrolling="no" border="0" 
 frameborder="no" framespacing="0" allowfullscreen="true" style="position: absolute; width: 100%; 

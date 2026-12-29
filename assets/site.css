@@ -230,3 +230,40 @@ dialog input{flex:1;min-width:0;border:none;background:none;color:inherit;outlin
 .note h3,.intro p{text-wrap:balance}
 .note h3{line-break:strict}
 @media(max-width:390px){.photo-title{font-size:13px}.photo-title em{font-size:13px}.arrows{gap:4px}}
+
+/* Language switch and English typography */
+#language{display:inline-flex;align-items:center;gap:6px;min-height:40px;font-size:14px;font-weight:500;white-space:nowrap}
+#language .icon{width:18px;height:18px}
+html[lang=en] .intro h1{letter-spacing:-.02em;line-height:1.17;text-wrap:balance}
+@media(min-width:721px){
+ html[lang=en] .intro h1{font-size:clamp(23px,2.38vw,34px)}
+ html[lang=en] .sketch{aspect-ratio:1.28}
+}
+html[lang=en] .intro p{line-height:1.7;text-wrap:pretty}
+html[lang=en] .intro p a{white-space:normal}
+html[lang=en] h2,html[lang=en] .reading h1{letter-spacing:normal;line-height:1.27}
+html[lang=en] .prose,html[lang=en] .lead{line-height:1.78}
+html[lang=en] .end{flex-wrap:wrap;gap:12px}
+html[lang=en] .heading{flex-wrap:wrap;gap:8px}
+html[lang=en] .note h3{text-wrap:pretty}
+html[lang=en] .photo-title em{white-space:nowrap}
+html[lang=en] .toc{line-height:1.45;margin:18px 0}
+@media(min-width:921px) and (max-width:1150px){
+ html[lang=en] nav a{padding:12px 8px;gap:8px;font-size:14px}
+}
+@media(max-width:720px){
+ html[lang=en] .record{gap:16px}
+ html[lang=en] .reading h1,html[lang=en] .intro h1{font-size:clamp(26px,7.4vw,34px)}
+ html[lang=en] .entry .meta{gap:5px}
+ html[lang=en] .entry .subject{font-size:12px}
+ html[lang=en] .filters a{font-size:12px;padding:6px 8px}
+ html[lang=en] .prose table{padding:0;font-size:14px}
+ html[lang=en] .prose td,html[lang=en] .prose th{padding:6px}
+ html[lang=en] .highlights .heading{padding-bottom:9px}
+ html[lang=en] footer .wrap{flex-wrap:wrap}
+ .tools{gap:14px}
+}
+@media(max-width:375px){
+ .brand img{width:68px}.brand:before{width:34px;height:34px}
+ .brand,.tools{gap:10px}
+}
